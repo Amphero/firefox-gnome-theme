@@ -2,9 +2,7 @@
 
 # Firefox GNOME theme
 
-[![GitHub](https://img.shields.io/github/license/rafaelmardojai/firefox-gnome-theme.svg)](https://github.com/rafaelmardojai/firefox-gnome-theme/blob/master/LICENSE)
-[![Donate](https://img.shields.io/badge/PayPal-Donate-gray.svg?style=flat&logo=paypal&colorA=0071bb&logoColor=fff)](https://paypal.me/RafaelMardojaiCM)
-[![Liberapay](https://img.shields.io/liberapay/receives/rafaelmardojai.svg?logo=liberapay)](https://liberapay.com/rafaelmardojai/donate)
+[![GitHub](https://img.shields.io/github/license/Amphero/firefox-gnome-theme.svg)](https://github.com/Amphero/firefox-gnome-theme/blob/master/LICENSE)
 
 <br>
 
@@ -24,56 +22,30 @@ This theme follows latest GNOME Adwaita style.
 
 This is a bunch of CSS code to make Firefox look closer to GNOME's native apps.
 
-### Getting in Touch
-
-Matrix room: [#firefox-gnome-theme:matrix.org](https://matrix.to/#/#firefox-gnome-theme:matrix.org)
-
 ### Firefox versions support
 
 The `master` branch of this repo supports the current Firefox stable release `162`.
 
 Theme versions compatible with older Firefox releases are preserved as git tags.
 
-We also have the `beta` and `nightly` branches for fixes only applicable to the current Firefox beta and nightly versions.
-
 # Installation
 
-The most friendly way to get this theme is using the **Add Water** app.
-
-<a href='https://flathub.org/apps/dev.qwery.AddWater'>
-    <img width='240' alt='Get it on Flathub' src='https://flathub.org/api/badge?locale=en'/>
-</a>
-
-## One command install with curl
-
-To install this theme, you can run this command, which uses *curl* to download a script that will also download the latest released version of the theme (not the master version) and run the **auto-install** script for you.
-
-> [!WARNING]
-> Always be careful when running scripts from the Internet.
-
-```sh
-curl -s -o- https://raw.githubusercontent.com/rafaelmardojai/firefox-gnome-theme/master/scripts/install-by-curl.sh | bash
-```
-
 ## Installation scripts
-
-If you want to use other version of the theme than the stable one you can manually download the theme and run its install scripts.
 
 First you need to grab a fresh copy of the theme repository by cloning it with git.
 
 1. Clone this repo and enter folder:
 
 	```sh
-	git clone https://github.com/rafaelmardojai/firefox-gnome-theme.git
+	git clone https://github.com/Amphero/firefox-gnome-theme.git
 	cd firefox-gnome-theme
 	```
 2. Checkout a git branch or tag if needed, otherwise use `master` and ignore this step.
 	```sh
-	git checkout beta # Set beta branch
-	git checkout v78.1 # Set v78.1 tag
+	git checkout v162 # Set v162 tag
 	```
 
-This theme provides two installation scripts in addition to the curled one.
+This theme provides two installation scripts.
 
 ### Auto install script
 
@@ -118,13 +90,6 @@ git checkout v$(firefox --version | cut -d ' ' -f 3 | cut -d '.' -f 1) # Using F
 ```
 </details>
 
-## Package managers
-
-### Arch Linux
-
-1. Install the [AUR package](https://aur.archlinux.org/packages/firefox-gnome-theme) `firefox-gnome-theme` 
-2. Follow the instructions at `cat /usr/share/doc/firefox-gnome-theme/INSTALL.md`
-
 ## Manual installation
 <details>
     <summary>Expand</summary>
@@ -145,7 +110,7 @@ git checkout v$(firefox --version | cut -d ' ' -f 3 | cut -d '.' -f 1) # Using F
 5. Clone this repo to a subdirectory:
 
     ```sh
-    git clone https://github.com/rafaelmardojai/firefox-gnome-theme.git
+    git clone https://github.com/Amphero/firefox-gnome-theme.git
     ```
 
 6. Create single-line user CSS files if non-existent or empty (at least one line is needed for `sed`):
@@ -258,7 +223,7 @@ Optional features can be enabled by creating new `boolean` preferences in `about
 
 - **Hide unified extensions button** `gnomeTheme.hideUnifiedExtensions`
 
-	Hide unified extensions button from the navbar, you can also use `extensions.unifiedExtensions.enabled` instead, which is only going to work till Firefox 111.
+	Hide unified extensions button from the navbar.
 
 - **Drag window from headerbar buttons** `gnomeTheme.dragWindowHeaderbarButtons`
 
