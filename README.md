@@ -30,140 +30,114 @@ Theme versions compatible with older Firefox releases are preserved as git tags.
 
 # Installation
 
-## Installation scripts
+## Auto install script
 
-First you need to grab a fresh copy of the theme repository by cloning it with git.
-
-1. Clone this repo and enter folder:
-
-	```sh
-	git clone https://github.com/Amphero/firefox-gnome-theme.git
-	cd firefox-gnome-theme
-	```
-2. Checkout a git branch or tag if needed, otherwise use `master` and ignore this step.
-	```sh
-	git checkout v162 # Set v162 tag
-	```
-
-This theme provides two installation scripts.
-
-### Auto install script
-
-This script will look for Firefox profiles from various known locations (`~/.mozilla/firefox/`, Flatpak, Snap, etc) and install the theme in each one.
-
-You can execute it by running:
+The easiest way is to clone the theme and run the auto install script. It looks for Firefox profiles in the usual places (package, Flatpak, Snap, also LibreWolf, Floorp and Waterfox) and installs the theme into every profile it finds.
 
 ```sh
+git clone https://github.com/Amphero/firefox-gnome-theme.git
+cd firefox-gnome-theme
 ./scripts/auto-install.sh
 ```
 
-### Manual install script
+Restart Firefox afterwards.
 
-This script will only install the theme into the profiles found in the default Firefox folder `~/.mozilla/firefox/`. The script accepts various flags to change its behavior.
+To install the version made for an older Firefox, check out its tag before running the script, for example `git checkout v150`.
 
-Here are some examples of how to use it:
+### Install into a single Firefox folder or profile
 
-```sh
-./scripts/install.sh # Standard
-./scripts/install.sh -p pc8577yz.default-release # Only install in a profile named pc8577yz.default-release
-./scripts/install.sh -f ~/.var/app/org.mozilla.firefox/.mozilla/firefox # Flatpak
-./scripts/install.sh -f ~/snap/firefox/common/.mozilla/firefox #Snap
-```
-
-#### Script options
-- `-f <firefox_folder_path>` *optional*
-	- Set custom Firefox folder path, for example `~/.mozilla/icecat/`.
-	- Default: `~/.mozilla/firefox/`
-
-- `-p <profile_name>` *optional*
-	- Set custom profile name, for example `e0j6yb0p.default-nightly`.
-	- Default: All the profiles found in the firefox folder
-
-### Advanced notes
-<details>
-    <summary>Expand</summary>
-
-If you want to checkout the theme version tag matching you Firefox version you can run:
+`scripts/install.sh` does the same for one Firefox folder, by default `~/.config/mozilla/firefox/`.
 
 ```sh
-git checkout v$(firefox --version | cut -d ' ' -f 3 | cut -d '.' -f 1) # Using Firefox version
+./scripts/install.sh # Default folder, all profiles
+./scripts/install.sh -p pc8577yz.default-release # Only the profile pc8577yz.default-release
+./scripts/install.sh -f ~/.var/app/org.mozilla.firefox/config/mozilla/firefox # Flatpak
+./scripts/install.sh -f ~/snap/firefox/common/.mozilla/firefox # Snap
 ```
-</details>
+
+- `-f <firefox_folder_path>` sets the Firefox folder, for example `~/.mozilla/firefox/` or `~/.mozilla/icecat/`.
+- `-p <profile_name>` installs into this profile only, by default all profiles in the folder are used.
 
 ## Manual installation
-<details>
-    <summary>Expand</summary>
 
-1. Go to `about:support` in Firefox.
+1. Go to `about:support` in Firefox, then Application Basics > Profile Directory > Open Directory, and open that folder in a terminal.
 
-2. Application Basics > Profile Directory > Open Directory.
-
-3. Open directory in a terminal.
-
-4. Create a `chrome` directory if it doesn't exist:
+2. Create a `chrome` folder if it doesn't exist and clone the theme into it:
 
     ```sh
     mkdir -p chrome
     cd chrome
-    ```
-
-5. Clone this repo to a subdirectory:
-
-    ```sh
     git clone https://github.com/Amphero/firefox-gnome-theme.git
     ```
 
-6. Create single-line user CSS files if non-existent or empty (at least one line is needed for `sed`):
+3. Create the user CSS files if they are missing or empty (`sed` needs at least one line):
 
     ```sh
     [[ -s userChrome.css ]] || echo >> userChrome.css
     [[ -s userContent.css ]] || echo >> userContent.css
     ```
 
-7. Import this theme at the beginning of the CSS files (all `@import`s must come before any existing `@namespace` declarations):
+4. Import the theme at the beginning of both files (all `@import`s must come before any `@namespace`):
 
     ```sh
     sed -i '1s/^/@import "firefox-gnome-theme\/userChrome.css";\n/' userChrome.css
     sed -i '1s/^/@import "firefox-gnome-theme\/userContent.css";\n/' userContent.css
     ```
 
-8. Symlink preferences file:
+5. Add the preferences. If the profile has no `user.js` yet, link the one of the theme:
 
     ```sh
-    cd .. # Go back to the profile directory
+    cd .. # Back to the profile folder
     ln -fs chrome/firefox-gnome-theme/configuration/user.js user.js
     ```
 
-9. Restart Firefox.
+    If there already is a `user.js`, copy the lines from `configuration/user.js` into it instead.
 
-10. Open Firefox customization panel and move the new tab button to headerbar.
+6. Restart Firefox.
 
-11. Be happy with your new gnomish Firefox.
-</details>
+7. Open the toolbar customization and move the new tab button to the headerbar.
+
+## Use the theme icon for Firefox
+
+The theme comes with its own icon in the Adwaita style (`icon.svg`). To show it for Firefox in the dash and the overview, install the icon and give your Firefox launcher a copy that points to it.
+
+```sh
+mkdir -p ~/.local/share/icons/hicolor/scalable/apps ~/.local/share/applications
+cp icon.svg ~/.local/share/icons/hicolor/scalable/apps/firefox-gnome-theme.svg
+
+# Flatpak
+cp ~/.local/share/flatpak/exports/share/applications/org.mozilla.firefox.desktop ~/.local/share/applications/ 2>/dev/null \
+  || cp /var/lib/flatpak/exports/share/applications/org.mozilla.firefox.desktop ~/.local/share/applications/
+sed -i 's/^Icon=.*/Icon=firefox-gnome-theme/' ~/.local/share/applications/org.mozilla.firefox.desktop
+
+# Package (use this instead of the Flatpak lines)
+cp /usr/share/applications/firefox.desktop ~/.local/share/applications/
+sed -i 's/^Icon=.*/Icon=firefox-gnome-theme/' ~/.local/share/applications/firefox.desktop
+```
+
+Log out and back in if the old icon is still shown. To go back, delete the copied `.desktop` file and the icon from `~/.local/share`.
 
 ## Required Firefox preferences
-We provide a **user.js** configuration file in `configuration/user.js` that enables some preferences required by this theme to work.
-
-You should already have this file installed if you followed one of the installation methods, but in any case be sure this preferences are enabled under `about:config`:
+The theme ships a `configuration/user.js` that enables the preferences it needs. The install scripts add it for you, but in any case these must be enabled in `about:config`:
 
 - `toolkit.legacyUserProfileCustomizations.stylesheets`
 
-	This preference is required to load the custom CSS in Firefox, otherwise the theme wouldn't work.
+	Loads the custom CSS, without it the theme doesn't work at all.
 
 - `svg.context-properties.content.enabled`
 
-	This preference is required to recolor the icons, otherwise you will get black icons everywhere.
+	Recolors the icons, without it you get black icons everywhere.
 
-> For other non essential preferences checkout `configuration/user.js`.
+> For the other, non essential preferences see `configuration/user.js`.
 
 ## Updating
 
-You can follow the installation script steps again to update the theme.
+Pull the latest version in your clone (`git pull`) and run the install script again. With a manual installation, run `git pull` inside `chrome/firefox-gnome-theme`.
 
 ## Uninstalling
-1. Go to your profile folder. (Go to `about:support` in Firefox > Application Basics > Profile Directory > Open Directory)
-2. Remove `chrome` folder.
-3. Remove the unwanted preferences from your `user.js` inside your profile folder. The install script append the needed prefs in that file, you can check what preferences does it append by checking `configuration/user.js` in this repo.
+1. Open your profile folder (`about:support` > Application Basics > Profile Directory > Open Directory).
+2. Remove the `chrome` folder.
+3. Remove the theme preferences from `user.js` in the profile folder, they are the ones listed in `configuration/user.js`.
 
 ## Enabling optional features
 Optional features can be enabled by creating new `boolean` preferences in `about:config`.
