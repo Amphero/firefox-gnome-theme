@@ -10,27 +10,27 @@
       <stop offset="1" stop-color="#e01b24"/>
     </linearGradient>
     <clipPath id="globe-clip">
-      <circle cx="90" cy="86" r="30"/>
+      <circle cx="86" cy="82" r="34"/>
     </clipPath>
   </defs>
 
   <!-- window -->
-  <rect x="8" y="22" width="100" height="88" rx="12" fill="#9a9996"/>
-  <rect x="8" y="16" width="100" height="88" rx="12" fill="url(#face)"/>
-  <path d="M20 16h76a12 12 0 0 1 12 12v10H8V28a12 12 0 0 1 12-12z" fill="#deddda"/>
-  <rect x="18" y="23" width="48" height="8" rx="4" fill="#ffffff"/>
-  <circle cx="97" cy="27" r="4" fill="#c0bfbc"/>
-  <rect x="18" y="48" width="34" height="6" rx="3" fill="#deddda"/>
-  <rect x="18" y="61" width="24" height="6" rx="3" fill="#deddda"/>
-  <rect x="18" y="74" width="30" height="6" rx="3" fill="#deddda"/>
+  <rect x="8" y="14" width="104" height="94" rx="12" fill="#9a9996"/>
+  <rect x="8" y="8" width="104" height="94" rx="12" fill="url(#face)"/>
+  <path d="M20 8h80a12 12 0 0 1 12 12v12H8V20a12 12 0 0 1 12-12z" fill="#deddda"/>
+  <rect x="18" y="16" width="52" height="8" rx="4" fill="#ffffff"/>
+  <circle cx="101" cy="20" r="4" fill="#c0bfbc"/>
+  <rect x="18" y="44" width="36" height="7" rx="3.5" fill="#deddda"/>
+  <rect x="18" y="58" width="26" height="7" rx="3.5" fill="#deddda"/>
+  <rect x="18" y="72" width="32" height="7" rx="3.5" fill="#deddda"/>
 
   <!-- globe -->
-  <circle cx="90" cy="90" r="30" fill="#a51d2d"/>
-  <circle cx="90" cy="86" r="30" fill="url(#globe)"/>
+  <circle cx="86" cy="86" r="34" fill="#a51d2d"/>
+  <circle cx="86" cy="82" r="34" fill="url(#globe)"/>
   <g clip-path="url(#globe-clip)" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4">
-    <ellipse cx="90" cy="86" rx="12.5" ry="30"/>
-    <path d="M60 86h60"/>
-    <path d="M64 70c15 6 37 6 52 0M64 102c15-6 37-6 52 0"/>
+    <ellipse cx="86" cy="82" rx="14" ry="34"/>
+    <path d="M52 82h68"/>
+    <path d="M57 64c17 7 41 7 58 0M57 100c17-7 41-7 58 0"/>
   </g>
-  <circle cx="90" cy="86" r="29" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" clip-path="url(#globe-clip)"/>
+  <circle cx="86" cy="82" r="33" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" clip-path="url(#globe-clip)"/>
 </svg>
